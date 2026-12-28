@@ -15,7 +15,7 @@ use crate::launch::Launch;
 pub(crate) fn supported(provider: &str) -> bool {
     matches!(
         provider,
-        "opencode" | "codebuddy" | "gemini" | "copilot" | "codex" | "claude" | "qoder"
+        "opencode" | "codebuddy" | "gemini" | "copilot" | "codex" | "claude" | "qoder" | "grok"
     )
 }
 
@@ -24,6 +24,7 @@ fn acp_args(provider: &str) -> Result<&'static [&'static str], String> {
     match provider {
         // opencode 用子命令
         "opencode" => Ok(&["acp"]),
+        "grok" => Ok(&["agent", "stdio"]),
         // 其余原生支持的走 --acp
         "codebuddy" | "gemini" | "copilot" | "qoder" => Ok(&["--acp"]),
         other => Err(format!("{other} 没有原生 ACP 入口")),

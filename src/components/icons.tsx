@@ -808,6 +808,11 @@ const PI_LOGO: BrandIcon = {
   ],
 };
 
+const GROK_BUILD_LOGO: BrandIcon = {
+  hex: "000000",
+  path: "M12 2a10 10 0 1 0 10 10h-3a7 7 0 1 1-2.05-4.95L8.9 15.1l2.12 2.12L21.6 6.64A10 10 0 0 0 12 2Z",
+};
+
 /** 认得出是哪家就上哪家的 logo；认不出回落成上面那个通用的机器人图标 */
 const AGENT_LOGOS: Record<string, BrandIcon> = {
   claude: siClaude,
@@ -835,6 +840,8 @@ const AGENT_LOGOS: Record<string, BrandIcon> = {
   trae: siTrae,
   cline: siCline,
   pi: PI_LOGO,
+  grok: GROK_BUILD_LOGO,
+  "grok-build": GROK_BUILD_LOGO,
 };
 
 /** 浅色 / 深色下用不同官方版本的图标，按当前主题取 */

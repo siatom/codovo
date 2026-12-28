@@ -129,6 +129,7 @@
 | Codex | `npx -y @agentclientprotocol/codex-acp` | 已接线；首次运行由 npx 下载适配器，沿用本机 Codex 登录 / API key |
 | Claude Code | `npx -y @agentclientprotocol/claude-agent-acp` | 已接线；依赖 Node 与 Claude Code 的登录 / API key |
 | Qoder CLI | `qodercli --acp` | 已接入；复用 Qoder CLI 登录状态（[官方说明](https://docs.qoder.com/cli/acp)）；本机 1.1.83 实测 `initialize` 通过并声明 `session/list` / `load` / `resume` / `delete` / `additionalDirectories` |
+| Grok Build | `grok agent stdio` | 已接入；沿用本机 Grok Build 登录状态 |
 | Qwen / Antigravity / iFlow | — | 暂无稳定 ACP 入口，继续只在终端里跑 |
 
 不在矩阵里的 CLI 在对话视图里显示为禁用，不会猜参数去启动。
