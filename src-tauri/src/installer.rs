@@ -55,6 +55,7 @@ fn executable_for(id: &str) -> Option<&'static str> {
         "codex" => Some("codex"),
         "codebuddy" => Some("codebuddy"),
         "claude" => Some("claude"),
+        "grok" => Some("grok"),
         _ => None,
     }
 }
@@ -73,6 +74,7 @@ pub async fn check_dependencies() -> Result<Vec<DependencyStatus>, String> {
             "codex",
             "codebuddy",
             "claude",
+            "grok",
             "gh",
         ]
         .into_iter()

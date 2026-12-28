@@ -3034,7 +3034,7 @@ export function SettingsDialog({ onClose, initialTab }: SettingsDialogProps) {
                     hint={t("这些工具用于文件变更、终端和本机 AI 命令。已安装的会显示版本。")}
                     action={
                       <span className="text-[11px] text-fg-faint">
-                        {Object.values(dependencyStatuses).filter((status) => status.installed).length}{t("/7 已就绪")}</span>
+                        {Object.values(dependencyStatuses).filter((status) => status.installed).length}{t("/8 已就绪")}</span>
                     }
                   >
                     <DependencyRow
@@ -3096,6 +3096,14 @@ export function SettingsDialog({ onClose, initialTab }: SettingsDialogProps) {
                       checking={checkingDependencies}
                       status={dependencyStatuses.claude}
                       onInstall={install}
+                    />
+                    <DependencyRow
+                      id="grok"
+                      label="Grok Build"
+                      detail="https://x.ai/cli · 安装后运行 grok login"
+                      installing={false}
+                      checking={checkingDependencies}
+                      status={dependencyStatuses.grok}
                     />
                   </Section>
 

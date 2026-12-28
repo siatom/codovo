@@ -18,6 +18,7 @@ export const ACP_PROVIDER_KEYS = new Set([
   "codex",
   "claude",
   "qoder",
+  "grok",
 ]);
 
 /**
@@ -35,6 +36,8 @@ export function acpProviderKey(command: string, name = ""): string | null {
     "gemini-cli": "gemini",
     copilot: "copilot",
     "github-copilot": "copilot",
+    "grok-build": "grok",
+    grok: "grok",
   };
   const words = [...command.trim().split(/\s+/), name.trim()].map(cliKey);
   for (const word of words) {
