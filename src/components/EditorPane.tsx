@@ -2701,15 +2701,25 @@ export function EditorPane({
    * 必须排在下面「搜索定位」的 effect 之前：搜索点进来时 reveal 会把人拉回编辑，
    * 先播种再撤销，最终停在编辑模式；反过来播种会把撤销覆盖掉。
    * svg 的预览虽要读磁盘，但刚打开的文件没有未保存改动，直接进即可。
+   *
+   * markdown 要等正文读进 model 后再定：空文档没有可看的内容，默认停在编辑模式，
+   * 打开即可直接写。model 还没就绪时先不记账，下次状态变化再判断。
    */
   useEffect(() => {
     if (!active || active.kind !== "file") return;
     const key = tabKey(active);
     if (seededRef.current.has(key)) return;
-    seededRef.current.add(key);
+    if (isMarkdownPath(active.path)) {
+      const cached = modelsRef.current.get(key);
+      if (!cached) return;
+      seededRef.current.add(key);
+      if (cached.model.getValue().trim() === "") return;
+    } else {
+      seededRef.current.add(key);
+    }
     if (!previewsOnOpen(active.path)) return;
     setPreviewPaths((prev) => (prev.has(key) ? prev : new Set(prev).add(key)));
-  }, [active]);
+  }, [active, status.kind]);
 
   // 搜索结果的定位：等标签切过去、model 挂上之后再选中并滚过去
   useEffect(() => {
